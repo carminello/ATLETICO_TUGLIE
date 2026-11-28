@@ -1,0 +1,729 @@
+:root {
+  --team-primary: #1d4ed8;
+  --team-secondary: #ffffff;
+  --team-accent: #facc15;
+  --glass-bg: rgba(15, 23, 42, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0b132b;
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#scene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#scene-canvas:active {
+  cursor: grabbing;
+}
+
+/* Barra superiore */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+  background: linear-gradient(180deg, rgba(11, 19, 43, 0.85) 0%, rgba(11, 19, 43, 0) 100%);
+  pointer-events: none;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.team-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+}
+
+.team-badge img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+.team-info h1 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.team-info span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--glass-bg);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Scheda comparazione Foto Reale di fianco al Bobblehead 3D */
+.photo-compare-card {
+  position: fixed;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-64%);
+  z-index: 10;
+  width: clamp(150px, 24vw, 195px);
+  padding: 7px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: opacity 0.2s ease, transform 0.2s ease, width 0.2s ease;
+}
+
+.photo-compare-card.expanded {
+  width: clamp(240px, 44vw, 340px);
+}
+
+.photo-compare-card.hidden,
+.action-pill.hidden {
+  display: none;
+}
+
+.photo-compare-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 2px;
+}
+
+.photo-compare-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--team-accent);
+}
+
+.photo-close-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  font-size: 0.65rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+  cursor: zoom-in;
+}
+
+.photo-compare-card.expanded .photo-frame {
+  cursor: zoom-out;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .photo-compare-card {
+    left: 24px;
+    width: clamp(210px, 22vw, 270px);
+    padding: 9px;
+  }
+
+  .photo-compare-card.expanded {
+    width: clamp(300px, 32vw, 390px);
+  }
+
+  .photo-compare-badge {
+    font-size: 0.74rem;
+  }
+}
+
+/* Azioni rapide sulla scena */
+.floating-actions {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-65%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-pill {
+  background: var(--team-primary);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.action-pill.secondary {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border-color: var(--glass-border);
+}
+
+.action-pill:active {
+  transform: scale(0.94);
+}
+
+/* Dock inferiore */
+.bottom-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, rgba(11, 19, 43, 0.96) 55%, rgba(11, 19, 43, 0) 100%);
+}
+
+.active-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.active-player-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.number-pill {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--team-primary);
+  border: 2px solid var(--team-accent);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+}
+
+.active-name {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.active-role {
+  font-size: 0.76rem;
+  color: var(--team-accent);
+  font-weight: 600;
+}
+
+.hint-text {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Categorie */
+.category-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-btn {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-btn.active {
+  background: var(--team-accent);
+  color: #0f172a;
+}
+
+/* Selettore personaggi */
+.roster-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+}
+
+.roster-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.player-card {
+  flex: 0 0 auto;
+  min-width: 118px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.player-card.active {
+  border-color: var(--team-accent);
+  background: rgba(29, 78, 216, 0.35);
+  box-shadow: 0 0 0 1px var(--team-accent);
+}
+
+.player-card:active {
+  transform: scale(0.96);
+}
+
+.card-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.player-card.active .card-num {
+  background: var(--team-accent);
+  color: #0f172a;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-role {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Barra Promo / Pubblicità */
+.promo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.promo-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.promo-brand-wrap:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+.promo-brand-wrap img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 10px rgba(225, 29, 72, 0.4);
+}
+
+.promo-brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.promo-label {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.promo-brand strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.promo-cta {
+  flex-shrink: 0;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  background: var(--team-accent);
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.promo-cta:active {
+  transform: scale(0.95);
+}
+
+/* Modal Condivisione Social con Cornice */
+.share-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(5, 8, 22, 0.82);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.share-modal.hidden {
+  display: none;
+}
+
+.share-modal-card {
+  width: 100%;
+  max-width: 380px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.share-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.share-modal-header h2 {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.share-preview-wrap {
+  width: 100%;
+  max-height: 58dvh;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #090d1f;
+  display: flex;
+  justify-content: center;
+}
+
+.share-preview-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 58dvh;
+  object-fit: contain;
+  display: block;
+}
+
+.share-modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.share-action {
+  flex: 1;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.share-action:active {
+  transform: scale(0.96);
+}
+
+.share-action.primary {
+  background: var(--team-accent);
+  color: #0f172a;
+}
+
+.share-action.secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Modal Richiesta WhatsApp + Upload Foto */
+.order-modal-card {
+  max-width: 400px;
+}
+
+.order-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-brand-title img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.order-brand-title span {
+  display: block;
+  font-size: 0.72rem;
+  color: #f472b6;
+  font-weight: 600;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.order-field > span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.order-field input[type='text'] {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #ffffff;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.order-field input[type='text']:focus {
+  border-color: var(--team-accent);
+}
+
+.photo-upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(250, 204, 21, 0.5);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.photo-upload-box:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.photo-upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.photo-upload-placeholder strong {
+  font-size: 0.82rem;
+  color: var(--team-accent);
+}
+
+.photo-upload-placeholder span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.order-photo-preview {
+  max-height: 150px;
+  max-width: 100%;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.order-photo-preview.hidden,
+.photo-upload-placeholder.hidden,
+.share-action.hidden {
+  display: none;
+}
+
+.order-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.whatsapp-btn {
+  background: #25d366;
+  color: #052e16;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.32);
+}
+
+.order-note {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid var(--team-accent);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 30;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (min-width: 768px) {
+  .bottom-dock {
+    max-width: 760px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 20px 20px 0 0;
+  }
+}

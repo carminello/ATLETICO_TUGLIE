@@ -1,0 +1,380 @@
+{
+  "squadra": {
+    "nome": "ASD ATLETICO TUGLIE",
+    "stagione": "Stagione 2026/27",
+    "logo": "./assets/logo-atletico-tuglie.png",
+    "colori": {
+      "primario": "#6b1fa6",
+      "secondario": "#ffffff",
+      "accento": "#facc15"
+    }
+  },
+  "brand": {
+    "nome": "Carminello Lab",
+    "tagline": "Dream it, Create it!",
+    "logo": "./assets/logo-carminello-lab.png",
+    "ctaTesto": "Vuoi il tuo Bobblehead?",
+    "whatsappNumber": "390000000000",
+    "ctaUrl": "https://wa.me/390000000000?text=Ciao%20Carminello%20Lab!%20Ho%20visto%20i%20Bobblehead%203D%20dell'ASD%20Atletico%20Tuglie%20e%20vorrei%20info!",
+    "instagramUrl": "https://instagram.com/carminellolab",
+    "sitoUrl": "https://carminellolab.it"
+  },
+  "corpi": {
+    "giocatore": {
+      "label": "Calciatore",
+      "modello": "./models/corpi/giocatore.glb",
+      "scale": 1.0,
+      "headAnchor": [
+        0,
+        1.31,
+        0
+      ],
+      "fallbackStyle": {
+        "tipo": "calcio",
+        "maglia": "#7c3aed",
+        "pantaloncini": "#7c3aed",
+        "calzettoni": "#ffffff",
+        "dettaglio": "#ffffff"
+      }
+    },
+    "portiere": {
+      "label": "Portiere",
+      "modello": "./models/corpi/giocatore.glb",
+      "scale": 1.0,
+      "headAnchor": [
+        0,
+        1.31,
+        0
+      ],
+      "kitColor": "#141418",
+      "fallbackStyle": {
+        "tipo": "calcio",
+        "maglia": "#141418",
+        "pantaloncini": "#141418",
+        "calzettoni": "#ffffff",
+        "dettaglio": "#ffffff"
+      }
+    },
+    "mister": {
+      "label": "Mister",
+      "modello": "./models/corpi/mister.glb",
+      "scale": 1.0,
+      "headAnchor": [
+        0,
+        1.38,
+        0
+      ],
+      "fallbackStyle": {
+        "tipo": "tuta",
+        "maglia": "#0f172a",
+        "pantaloncini": "#0f172a",
+        "calzettoni": "#1e293b",
+        "dettaglio": "#7c3aed"
+      }
+    },
+    "staff": {
+      "label": "Staff Tecnico",
+      "modello": "./models/corpi/staff.glb",
+      "scale": 1.0,
+      "headAnchor": [
+        0,
+        1.38,
+        0
+      ],
+      "fallbackStyle": {
+        "tipo": "tuta",
+        "maglia": "#334155",
+        "pantaloncini": "#0f172a",
+        "calzettoni": "#334155",
+        "dettaglio": "#facc15"
+      }
+    },
+    "presidente": {
+      "label": "Presidente",
+      "modello": "./models/corpi/presidente.glb",
+      "scale": 1.0,
+      "headAnchor": [
+        0,
+        1.4,
+        0
+      ],
+      "fallbackStyle": {
+        "tipo": "abito",
+        "maglia": "#1e293b",
+        "pantaloncini": "#1e293b",
+        "calzettoni": "#0f172a",
+        "dettaglio": "#7c3aed"
+      }
+    }
+  },
+  "personaggi": [
+    {
+      "id": "michele-tundo-1",
+      "nome": "Michele Tundo",
+      "numero": "1",
+      "categoria": "squadra",
+      "corpo": "portiere",
+      "testa": "./models/teste/michele-tundo.glb",
+      "foto": "./assets/foto/michele-tundo-1.webp"
+    },
+    {
+      "id": "alberto-pisanello-2",
+      "nome": "Alberto Pisanello",
+      "numero": "2",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/albertopisanello2.glb",
+      "foto": "./assets/foto/alberto-pisanello-2.webp"
+    },
+    {
+      "id": "luca-marchesini-3",
+      "nome": "Luca Marchesini",
+      "numero": "3",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/luca-marchesini.glb",
+      "foto": "./assets/foto/luca-marchesini-3.webp"
+    },
+    {
+      "id": "seba-douma-4",
+      "nome": "Seba Douma",
+      "numero": "4",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "armColor": "#6c4229",
+      "testa": "./models/teste/seba-douma.glb",
+      "foto": "./assets/foto/seba-douma-4.webp"
+    },
+    {
+      "id": "antonio-pisanello-6",
+      "nome": "Antonio Pisanello",
+      "numero": "6",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/antonio-pisanello.glb",
+      "foto": "./assets/foto/antonio-pisanello-6.webp"
+    },
+    {
+      "id": "luca-giaffreda-7",
+      "nome": "Luca Giaffreda",
+      "numero": "7",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/luca-giaffreda7.glb",
+      "foto": "./assets/foto/luca-giaffreda-7.webp"
+    },
+    {
+      "id": "michele-della-rocca-8",
+      "nome": "Michele Della Rocca",
+      "numero": "8",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/michele-della-rocca.glb",
+      "foto": "./assets/foto/michele-della-rocca-8.webp"
+    },
+    {
+      "id": "francesco-russo-9",
+      "nome": "Francesco Russo",
+      "numero": "9",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/francesco-russo9.glb",
+      "foto": "./assets/foto/francesco-russo-9.webp"
+    },
+    {
+      "id": "gianluigi-palumbo-10",
+      "nome": "Gianluigi Palumbo",
+      "numero": "10",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/gianluigi-palumbo10.glb",
+      "foto": "./assets/foto/gianluigi-palumbo-10.webp"
+    },
+    {
+      "id": "gabriele-provenzano-13",
+      "nome": "Gabriele Provenzano",
+      "numero": "13",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/gabriele-provenzano.glb",
+      "foto": "./assets/foto/gabriele-provenzano-13.webp"
+    },
+    {
+      "id": "giorgio-cacciapaglia-14",
+      "nome": "Giorgio Cacciapaglia",
+      "numero": "14",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/giorgio-cacciapaglia14.glb",
+      "foto": "./assets/foto/giorgio-cacciapaglia-14.webp"
+    },
+    {
+      "id": "lorenzo-pisanello-15",
+      "nome": "Lorenzo Pisanello",
+      "numero": "15",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/lorenzo-pisanello15.glb",
+      "foto": "./assets/foto/lorenzo-pisanello-15.webp"
+    },
+    {
+      "id": "andrea-chirivi-16",
+      "nome": "Andrea Chirivi",
+      "numero": "16",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/andrea-chirivi16.glb",
+      "foto": "./assets/foto/andrea-chirivi-16.webp"
+    },
+    {
+      "id": "mario-linciano-18",
+      "nome": "Mario Linciano",
+      "numero": "18",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/mario-linciano.glb",
+      "foto": "./assets/foto/mario-linciano-18.webp"
+    },
+    {
+      "id": "franco-manco-19",
+      "nome": "Franco Manco",
+      "numero": "19",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/francomanco19.glb",
+      "foto": "./assets/foto/franco-manco-19.webp"
+    },
+    {
+      "id": "davide-pisanello-20",
+      "nome": "Davide Pisanello",
+      "numero": "20",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/davidepisanello20.glb",
+      "foto": "./assets/foto/davide-pisanello-20.webp"
+    },
+    {
+      "id": "faty-mamady-21",
+      "nome": "Faty Mamady",
+      "numero": "21",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "armColor": "#6e3f23",
+      "testa": "./models/teste/faty-mamady21.glb",
+      "foto": "./assets/foto/faty-mamady-21.webp"
+    },
+    {
+      "id": "filippo-chianura-46",
+      "nome": "Filippo Chianura",
+      "numero": "46",
+      "categoria": "squadra",
+      "corpo": "portiere",
+      "testa": "./models/teste/chianura-filippo46.glb",
+      "foto": "./assets/foto/filippo-chianura-46.webp"
+    },
+    {
+      "id": "elia-tramacere-67",
+      "nome": "Elia Tramacere",
+      "numero": "67",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/elia-tramacere67.glb",
+      "foto": "./assets/foto/elia-tramacere-67.webp"
+    },
+    {
+      "id": "claudio-cataldi-77",
+      "nome": "Claudio Cataldi",
+      "numero": "77",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/claudio-cataldi77.glb",
+      "foto": "./assets/foto/claudio-cataldi-77.webp"
+    },
+    {
+      "id": "paolo-tedesco-99",
+      "nome": "Paolo Tedesco",
+      "numero": "99",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/paolo-tedesco.glb",
+      "foto": "./assets/foto/paolo-tedesco-99.webp"
+    },
+    {
+      "id": "stefano-solida",
+      "nome": "Stefano Solida",
+      "numero": "",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/stefano-solida.glb",
+      "foto": "./assets/foto/stefano-solida.webp"
+    },
+    {
+      "id": "staff-andrea-longo",
+      "nome": "Andrea Longo",
+      "numero": "ST",
+      "ruolo": "Staff",
+      "categoria": "staff",
+      "corpo": "staff",
+      "testa": "./models/teste/staff-andrea-longo.glb",
+      "foto": "./assets/foto/staff-andrea-longo.webp"
+    },
+    {
+      "id": "staff-antonello",
+      "nome": "Antonello",
+      "numero": "ST",
+      "ruolo": "Staff",
+      "categoria": "staff",
+      "corpo": "staff",
+      "testa": "./models/teste/staff-antonello.glb",
+      "foto": "./assets/foto/staff-antonello.webp"
+    },
+    {
+      "id": "staff-biagio-de-blasi",
+      "nome": "Biagio De Blasi",
+      "numero": "ST",
+      "ruolo": "Staff",
+      "categoria": "staff",
+      "corpo": "staff",
+      "testa": "./models/teste/staff-biagio-deblasi.glb",
+      "foto": "./assets/foto/staff-biagio-de-blasi.webp"
+    },
+    {
+      "id": "staff-cosimo-rizzo",
+      "nome": "Cosimo Rizzo",
+      "numero": "ST",
+      "ruolo": "Staff",
+      "categoria": "staff",
+      "corpo": "staff",
+      "testa": "./models/teste/staff-cosimo-rizzo.glb",
+      "foto": "./assets/foto/staff-cosimo-rizzo.webp"
+    },
+    {
+      "id": "mister",
+      "nome": "Mister",
+      "numero": "MR",
+      "ruolo": "Allenatore",
+      "categoria": "mister",
+      "corpo": "mister",
+      "testa": "./models/teste/mister.glb",
+      "fallbackHead": {
+        "skin": "#e8b48e",
+        "hair": "#94a3b8",
+        "beard": true
+      }
+    },
+    {
+      "id": "presidente",
+      "nome": "Presidente",
+      "numero": "PR",
+      "ruolo": "Presidente",
+      "categoria": "presidente",
+      "corpo": "presidente",
+      "testa": "./models/teste/presidente.glb",
+      "fallbackHead": {
+        "skin": "#e6b48c",
+        "hair": "#cbd5e1",
+        "beard": false
+      }
+    }
+  ]
+}

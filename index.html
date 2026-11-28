@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ASD ATLETICO TUGLIE — Bobblehead 3D</title>
+    <meta name="description" content="Esplora i Bobblehead 3D interattivi dell'ASD Atletico Tuglie direttamente sul campo da calcio!" />
+    <link rel="icon" type="image/png" href="./assets/logo-atletico-tuglie.png" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Scena 3D a schermo intero -->
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- Barra superiore: Logo squadra + Condivisione -->
+      <header class="top-bar">
+        <div class="team-badge">
+          <img id="team-logo" src="./assets/logo-atletico-tuglie.png" alt="Logo ASD Atletico Tuglie" />
+          <div class="team-info">
+            <h1 id="team-name">Caricamento...</h1>
+            <span id="team-season"></span>
+          </div>
+        </div>
+        <button id="btn-share" class="icon-btn" title="Condividi questo giocatore" aria-label="Condividi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>Condividi</span>
+        </button>
+      </header>
+
+      <!-- Azioni rapide laterali sulla scena 3D -->
+      <div class="floating-actions">
+        <button id="btn-wobble" class="action-pill" title="Dai un colpetto alla testa">
+          👋 Colpetto
+        </button>
+        <button id="btn-toggle-backdrop" class="action-pill secondary" title="Mostra o nascondi foto dietro">
+          📷 Foto: ON
+        </button>
+        <button id="btn-reset" class="action-pill secondary" title="Ripristina inquadratura">
+          ↺ Reset
+        </button>
+      </div>
+
+      <!-- Dock inferiore: Scheda attiva + Filtri + Rosa + Promo Brand -->
+      <footer class="bottom-dock">
+        <div class="active-player-bar">
+          <div class="active-player-meta">
+            <span id="active-number" class="number-pill">10</span>
+            <div>
+              <div id="active-name" class="active-name">—</div>
+              <div id="active-role" class="active-role">—</div>
+            </div>
+          </div>
+          <span class="hint-text">Tocca la testa o ruota</span>
+        </div>
+
+        <!-- Filtri categoria: Tutti / Squadra / Mister / Staff / Presidente -->
+        <nav id="category-tabs" class="category-tabs" aria-label="Categorie">
+          <button class="cat-btn active" data-cat="tutti">Tutti</button>
+          <button class="cat-btn" data-cat="squadra">Squadra</button>
+          <button class="cat-btn" data-cat="mister">Mister</button>
+          <button class="cat-btn" data-cat="staff">Staff</button>
+          <button class="cat-btn" data-cat="presidente">Presidente</button>
+        </nav>
+
+        <!-- Selettore orizzontale personaggi -->
+        <div id="roster-strip" class="roster-strip" role="listbox" aria-label="Seleziona personaggio"></div>
+
+        <!-- Banner Pubblicitario / CTA -->
+        <div class="promo-bar">
+          <a id="brand-link" class="promo-brand-wrap" href="https://instagram.com/carminellolab" target="_blank" rel="noopener noreferrer" title="Visita Instagram Carminello Lab">
+            <img id="brand-logo" src="./assets/logo-carminello-lab.png" alt="Carminello Lab" />
+            <div class="promo-brand">
+              <span class="promo-label">Created by</span>
+              <strong id="brand-name">Carminello Lab</strong>
+            </div>
+          </a>
+          <button id="brand-cta" type="button" class="promo-cta">
+            Vuoi il tuo Bobblehead?
+          </button>
+        </div>
+      </footer>
+
+      <!-- Modal Richiesta Bobblehead Personalizzato via WhatsApp -->
+      <div id="order-modal" class="share-modal hidden" role="dialog" aria-modal="true" aria-label="Richiedi il tuo Bobblehead 3D">
+        <div class="share-modal-card order-modal-card">
+          <div class="share-modal-header">
+            <div class="order-brand-title">
+              <img src="./assets/logo-carminello-lab.png" alt="Carminello Lab" />
+              <div>
+                <h2>Crea il tuo Bobblehead 3D</h2>
+                <span>Carminello Lab • Dream it, Create it!</span>
+              </div>
+            </div>
+            <button id="btn-close-order" class="photo-close-btn" aria-label="Chiudi">✕</button>
+          </div>
+
+          <form id="order-form" class="order-form">
+            <label class="order-field">
+              <span>Il tuo nome</span>
+              <input id="order-name" type="text" placeholder="Es. Marco Rossi" autocomplete="name" required />
+            </label>
+
+            <label class="order-field">
+              <span>Stile / Divisa desiderata (opzionale)</span>
+              <input id="order-style" type="text" placeholder="Es. Maglia calcio n.10, abito, lavoro..." />
+            </label>
+
+            <div class="order-field">
+              <span>Carica una tua foto (primo piano frontale)</span>
+              <label for="order-photo-input" class="photo-upload-box" id="photo-upload-box">
+                <input id="order-photo-input" type="file" accept="image/*" hidden />
+                <img id="order-photo-preview" class="order-photo-preview hidden" src="" alt="Anteprima foto caricata" />
+                <div id="order-photo-placeholder" class="photo-upload-placeholder">
+                  <strong>📷 Tocca per scegliere o scattare la foto</strong>
+                  <span>JPG, PNG o foto dalla galleria</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="order-actions">
+              <button id="btn-order-whatsapp" type="submit" class="share-action whatsapp-btn">
+                💬 Invia richiesta su WhatsApp
+              </button>
+              <button id="btn-order-share-photo" type="button" class="share-action secondary hidden">
+                📤 Invia Foto + Testo direttamente
+              </button>
+            </div>
+            <p class="order-note">
+              Si aprirà la chat WhatsApp con Carminello Lab con il messaggio già pronto: se hai caricato la foto, potrai allegarla subito in chat!
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal Anteprima Condivisione Social con Cornice -->
+      <div id="share-modal" class="share-modal hidden" role="dialog" aria-modal="true" aria-label="Condividi sui social">
+        <div class="share-modal-card">
+          <div class="share-modal-header">
+            <h2>Pronto per i Social!</h2>
+            <button id="btn-close-share" class="photo-close-btn" aria-label="Chiudi">✕</button>
+          </div>
+          <div class="share-preview-wrap">
+            <img id="share-preview-img" src="" alt="Anteprima card social" />
+          </div>
+          <div class="share-modal-actions">
+            <button id="btn-share-native" class="share-action primary">📤 Condividi sui Social</button>
+            <button id="btn-share-download" class="share-action secondary">⬇ Scarica Immagine</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifica Toast (es. Link copiato) -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
