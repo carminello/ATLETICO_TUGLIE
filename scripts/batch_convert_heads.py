@@ -30,6 +30,11 @@ COLOR_FIXES = {
     "staff-biagio-deblasi": {"#573361": "#252121"},
     "staff-cosimo-rizzo": {"#563467": "#2e2624"},
     "stefano-solida": {"#cca99c": "#d6a382", "#533a6e": "#3e2a20"},
+    "badjie-modou-lamin22": {"#562a64": "#453d41"},
+    "gabriele-tau12-portiere": {"#512b57": "#7d4c28"},
+    "pasquale-nassisi25": {"#ac95b4": "#d5a372", "#493865": "#59493a"},
+    "riccardo-gnoni28": {"#573360": "#503227"},
+    "staff-paolo-greco": {"#502961": "#282224"},
 }
 
 

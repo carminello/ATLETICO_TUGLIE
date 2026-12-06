@@ -16,14 +16,9 @@ export class SceneManager {
     this.scene.background = new THREE.Color(0x0b132b);
     this.scene.fog = new THREE.FogExp2(0x0b132b, 0.055);
 
-    // Camera
-    this.camera = new THREE.PerspectiveCamera(
-      40,
-      canvas.clientWidth / Math.max(canvas.clientHeight, 1),
-      0.1,
-      100
-    );
-    this.camera.position.set(0, 2.25, 4.95);
+    // Camera (framing reattivo per schermi verticali/mobile)
+    const initAspect = canvas.clientWidth / Math.max(canvas.clientHeight, 1);
+    this.camera = new THREE.PerspectiveCamera(40, initAspect, 0.1, 100);
 
     // Renderer
     this.renderer = new THREE.WebGLRenderer({
@@ -45,10 +40,11 @@ export class SceneManager {
     this.controls.dampingFactor = 0.07;
     this.controls.enablePan = false;
     this.controls.minDistance = 2.4;
-    this.controls.maxDistance = 6.5;
+    this.controls.maxDistance = 10.5;
     this.controls.minPolarAngle = Math.PI * 0.16;
     this.controls.maxPolarAngle = Math.PI * 0.48;
-    this.controls.target.set(0, 1.38, 0);
+
+    this._applyResponsiveCamera(true);
 
     // Luci stadio
     this._setupLights();
@@ -100,12 +96,59 @@ export class SceneManager {
     this.scene.add(rimLight);
   }
 
+  _getDefaultCameraPose() {
+    const width = this.canvas.clientWidth || window.innerWidth;
+    const height = Math.max(this.canvas.clientHeight || window.innerHeight, 1);
+    const aspect = width / height;
+
+    // Su schermi verticali (smartphone) allontaniamo la camera e abbassiamo il target
+    // così l'intera statuina + foto restano ben visibili sopra la barra inferiore.
+    if (aspect < 0.85) {
+      const zoomOut = Math.min(1.55, Math.max(1.12, 0.72 / Math.max(aspect, 0.42)));
+      return {
+        fov: 44,
+        pos: [0, 2.35, 4.95 * zoomOut],
+        target: [0, 1.05, 0],
+        maxDistance: 10.5
+      };
+    }
+
+    return {
+      fov: 40,
+      pos: [0, 2.25, 4.95],
+      target: [0, 1.38, 0],
+      maxDistance: 7.5
+    };
+  }
+
+  _applyResponsiveCamera(resetPosition = false) {
+    const width = this.canvas.clientWidth || window.innerWidth;
+    const height = Math.max(this.canvas.clientHeight || window.innerHeight, 1);
+    const pose = this._getDefaultCameraPose();
+
+    this.camera.fov = pose.fov;
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    this.controls.maxDistance = pose.maxDistance;
+
+    if (resetPosition) {
+      this.camera.position.set(...pose.pos);
+      this.controls.target.set(...pose.target);
+      this.controls.update();
+    }
+  }
+
   _bindEvents() {
+    this._lastIsPortrait = (this.canvas.clientWidth || window.innerWidth) < (this.canvas.clientHeight || window.innerHeight);
+
     this._onResize = () => {
       const width = this.canvas.clientWidth;
       const height = Math.max(this.canvas.clientHeight, 1);
-      this.camera.aspect = width / height;
-      this.camera.updateProjectionMatrix();
+      const isPortrait = width < height;
+      const orientationChanged = isPortrait !== this._lastIsPortrait;
+      this._lastIsPortrait = isPortrait;
+
+      this._applyResponsiveCamera(orientationChanged);
       this.renderer.setSize(width, height, false);
     };
     window.addEventListener('resize', this._onResize);
@@ -160,9 +203,7 @@ export class SceneManager {
   }
 
   resetCamera() {
-    this.camera.position.set(0, 2.25, 4.95);
-    this.controls.target.set(0, 1.38, 0);
-    this.controls.update();
+    this._applyResponsiveCamera(true);
     this.rig.spring.nudgeRandom(3.2);
   }
 

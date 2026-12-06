@@ -19,6 +19,15 @@ def norm(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
+ALIASES = {
+    "badjiemodoulamin": "lamin",
+    "samueleblandini": "blandini",
+    "antoniocarteni": "carteni",
+    "lidiacataldi": "lidia",
+    "marcostefanelli": "marco",
+}
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -42,7 +51,7 @@ def main():
     matched = 0
     for p in cfg["personaggi"]:
         key = norm(p["nome"])
-        src_img = sources.get(key)
+        src_img = sources.get(key) or sources.get(ALIASES.get(key, ""))
         if not src_img:
             print("NO PHOTO:", p["nome"])
             continue

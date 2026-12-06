@@ -161,7 +161,7 @@ export class BobbleheadRig {
     }
 
     // Applica eventuali varianti colore dinamiche sul corpo (es. divisa nera portiere, colore braccia)
-    this._applyBodyMaterialOverrides(this.bodyContainer, bodyDef, personaggio);
+    this._applyBodyMaterialOverrides(this.bodyContainer, bodyKey, bodyDef, personaggio);
 
     // Aggiorna punto di aggancio molla specifico per questo corpo
     const anchor = bodyDef.headAnchor || [0, 1.38, 0];
@@ -187,9 +187,12 @@ export class BobbleheadRig {
     this.spring.nudgeRandom(4.8);
   }
 
-  _applyBodyMaterialOverrides(bodyContainer, bodyDef, personaggio) {
-    const kitColor = personaggio.kitColor || bodyDef.kitColor || '#8000ff';
-    const armColor = personaggio.armColor || bodyDef.armColor || '#d6a27b';
+  _applyBodyMaterialOverrides(bodyContainer, bodyKey, bodyDef, personaggio) {
+    // Gli override dinamici di divisa/braccia si applicano solo al corpo calciatore/portiere
+    const isPlayerBody = bodyKey === 'giocatore' || bodyKey === 'portiere';
+    const kitColor = personaggio.kitColor || bodyDef.kitColor || (isPlayerBody ? '#8000ff' : null);
+    const armColor = personaggio.armColor || bodyDef.armColor || (isPlayerBody ? '#d6a27b' : null);
+    if (!kitColor && !armColor) return;
 
     bodyContainer.traverse((child) => {
       if (!child.isMesh || !child.material) return;
@@ -197,12 +200,12 @@ export class BobbleheadRig {
       for (const mat of mats) {
         const name = (mat.name || '').toLowerCase();
         // Estrusore 1 = colore principale divisa (viola per giocatori, nero per portieri)
-        if (name.startsWith('extruder_1')) {
+        if (kitColor && name.startsWith('extruder_1')) {
           mat.color.set(kitColor);
           mat.needsUpdate = true;
         }
         // Estrusore 2 = colore pelle braccia/mani/collo
-        if (name.startsWith('extruder_2')) {
+        if (armColor && name.startsWith('extruder_2')) {
           mat.color.set(armColor);
           mat.needsUpdate = true;
         }

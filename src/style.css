@@ -719,6 +719,106 @@ body,
   transform: translateX(-50%) translateY(0);
 }
 
+@media (max-width: 600px) {
+  .top-bar {
+    padding: max(8px, env(safe-area-inset-top)) 10px 8px;
+    gap: 8px;
+  }
+
+  .team-badge {
+    padding: 4px 10px 4px 6px;
+    gap: 7px;
+  }
+
+  .team-badge img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .team-info h1 {
+    font-size: 0.8rem;
+  }
+
+  .team-info span {
+    font-size: 0.65rem;
+  }
+
+  .icon-btn {
+    padding: 7px 11px;
+    font-size: 0.75rem;
+  }
+
+  .floating-actions {
+    right: 10px;
+    top: 44%;
+    gap: 6px;
+  }
+
+  .action-pill {
+    padding: 7px 11px;
+    font-size: 0.72rem;
+  }
+
+  .bottom-dock {
+    gap: 6px;
+    padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .number-pill {
+    min-width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+
+  .active-name {
+    font-size: 0.9rem;
+  }
+
+  .hint-text {
+    font-size: 0.65rem;
+    padding: 3px 8px;
+  }
+
+  .cat-btn {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+
+  .player-card {
+    min-width: 106px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .card-num {
+    width: 24px;
+    height: 24px;
+    font-size: 0.72rem;
+  }
+
+  .card-name {
+    font-size: 0.75rem;
+  }
+
+  .promo-bar {
+    padding: 7px 10px;
+  }
+
+  .promo-brand-wrap img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .promo-brand strong {
+    font-size: 0.78rem;
+  }
+
+  .promo-cta {
+    font-size: 0.72rem;
+    padding: 7px 11px;
+  }
+}
+
 @media (min-width: 768px) {
   .bottom-dock {
     max-width: 760px;
