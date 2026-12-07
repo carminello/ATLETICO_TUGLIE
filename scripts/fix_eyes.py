@@ -1,35 +1,31 @@
 """
-Corregge con precisione il colore degli occhi (nero lucido + punto luce bianco)
-sui 12 volti in cui la colorazione nello slicer risultava incompleta o asimmetrica,
-usando il centro esatto delle orbite oculari e preservando eventuali occhiali.
+Applica occhi neri lucidi con piccolo punto luce bianco a tutte le teste in squadra.json
+(tranne Giorgio Cacciapaglia che mantiene gli occhi azzurri), preservando automaticamente
+eventuali montature di occhiali davanti agli occhi.
 """
 
 import os
 import math
+import json
 import bpy
 from mathutils import Vector
 
-TESTE_DIR = r"C:\Users\User\.gemini\antigravity\scratch\bobblehead-3d-web\public\models\teste"
-CHECK_IMG = r"C:\Users\User\.gemini\antigravity\brain\b23f5b23-25a5-4e8e-8b6c-fb0e245ca643\scratch\fix_eyes_check.png"
+BASE_DIR = r"C:\Users\User\.gemini\antigravity\scratch\bobblehead-3d-web\public"
+TESTE_DIR = os.path.join(BASE_DIR, "models", "teste")
+JSON_PATH = os.path.join(BASE_DIR, "data", "squadra.json")
+CHECK_IMG = r"C:\Users\User\.gemini\antigravity\brain\b23f5b23-25a5-4e8e-8b6c-fb0e245ca643\scratch\all_heads_eyes_check.png"
 
-# (filename, has_glasses, x_eye, z_offset_above_nose, radius)
-TARGETS = [
-    ("antonio-carteni25.glb", True, 0.225, 0.118, 0.086),
-    ("badjie-modou-lamin22.glb", False, 0.225, 0.112, 0.086),
-    ("blandini-samuele-24.glb", False, 0.225, 0.115, 0.088),
-    ("lorenzo-capra17.glb", False, 0.225, 0.118, 0.086),
-    ("pasquale-nassisi25.glb", False, 0.225, 0.115, 0.086),
-    ("staff-angelo-camisa.glb", True, 0.225, 0.118, 0.086),
-    ("staff-fernando-rizzo.glb", False, 0.225, 0.115, 0.086),
-    ("staff-francesco-solida.glb", False, 0.225, 0.115, 0.086),
-    ("staff-paolo-greco.glb", True, 0.225, 0.118, 0.086),
-    ("staffmarco-stefanelli.glb", False, 0.225, 0.115, 0.086),
-    ("vicepresidente-gianluca-marrella.glb", False, 0.225, 0.115, 0.086),
-    ("seba-douma.glb", False, 0.225, 0.112, 0.086),
-]
+SKIP_HEADS = {"giorgio-cacciapaglia14.glb"}
+KNOWN_GLASSES = {
+    "antonio-carteni25.glb",
+    "staff-angelo-camisa.glb",
+    "staff-paolo-greco.glb",
+    "staff-roberto-malecore.glb",
+    "staff-cosimo-rizzo.glb",
+}
 
 
-def make_mat(name, rgba, roughness=0.16):
+def make_mat(name, rgba, roughness=0.14):
     mat = bpy.data.materials.new(name=name)
     bsdf = mat.node_tree.nodes.get("Principled BSDF") if mat.node_tree else None
     if bsdf:
@@ -40,7 +36,7 @@ def make_mat(name, rgba, roughness=0.16):
     return mat
 
 
-def fix_head_eyes(fname, has_glasses, x_eye, z_off, radius):
+def fix_head_eyes(fname):
     path = os.path.join(TESTE_DIR, fname)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=path)
@@ -59,8 +55,23 @@ def fix_head_eyes(fname, has_glasses, x_eye, z_off, radius):
     nose_y = nose_tip.y
     nose_z = nose_tip.z
 
-    cz = nose_z + z_off
-    # Trova la profondità y della superficie dell'occhio attorno a (±x_eye, cz)
+    x_eye = 0.225
+    cz = nose_z + 0.115
+    radius = 0.086
+
+    # Rileva occhiali se noti o se c'è geometria sporgente davanti al naso nella zona occhi
+    has_glasses = fname in KNOWN_GLASSES
+    if not has_glasses:
+        front_rim = [
+            mw @ p.center
+            for p in mesh.polygons
+            if 0.10 < abs((mw @ p.center).x) < 0.34
+            and abs((mw @ p.center).z - cz) < 0.10
+            and (mw @ p.center).y < nose_y - 0.02
+        ]
+        if len(front_rim) > 30:
+            has_glasses = True
+
     eye_y_samples = []
     for p in mesh.polygons:
         c = mw @ p.center
@@ -70,18 +81,21 @@ def fix_head_eyes(fname, has_glasses, x_eye, z_off, radius):
             eye_y_samples.append(c.y)
     eye_y = min(eye_y_samples) if eye_y_samples else nose_y + 0.06
 
-    eye_black = make_mat("Eye_Black_Gloss", (0.008, 0.008, 0.011, 1.0), roughness=0.14)
-    eye_glint = make_mat("Eye_White_Glint", (0.96, 0.96, 0.99, 1.0), roughness=0.10)
-    black_idx = len(mesh.materials)
-    mesh.materials.append(eye_black)
-    glint_idx = len(mesh.materials)
-    mesh.materials.append(eye_glint)
+    # Riutilizza materiali Eye_Black_Gloss / Eye_White_Glint se già presenti
+    black_idx = next((i for i, m in enumerate(mesh.materials) if m and m.name.startswith("Eye_Black_Gloss")), None)
+    if black_idx is None:
+        black_idx = len(mesh.materials)
+        mesh.materials.append(make_mat("Eye_Black_Gloss", (0.008, 0.008, 0.011, 1.0), roughness=0.14))
+
+    glint_idx = next((i for i, m in enumerate(mesh.materials) if m and m.name.startswith("Eye_White_Glint")), None)
+    if glint_idx is None:
+        glint_idx = len(mesh.materials)
+        mesh.materials.append(make_mat("Eye_White_Glint", (0.96, 0.96, 0.99, 1.0), roughness=0.10))
 
     rx = radius
     rz = radius * 1.04
 
-    painted_black = 0
-    painted_glint = 0
+    blk, wht = 0, 0
     for p in mesh.polygons:
         c = mw @ p.center
         if c.y > eye_y + 0.075:
@@ -94,16 +108,15 @@ def fix_head_eyes(fname, has_glasses, x_eye, z_off, radius):
             if (dx / rx) ** 2 + (dz / rz) ** 2 <= 1.0:
                 gx = dx - radius * 0.30
                 gz = dz - radius * 0.30
-                if gx * gx + gz * gz <= (radius * 0.24) ** 2:
+                if gx * gx + gz * gz <= (radius * 0.25) ** 2:
                     p.material_index = glint_idx
-                    painted_glint += 1
+                    wht += 1
                 else:
                     p.material_index = black_idx
-                    painted_black += 1
+                    blk += 1
                 break
 
     mesh.update()
-
     bpy.ops.export_scene.gltf(
         filepath=path,
         export_format="GLB",
@@ -112,25 +125,26 @@ def fix_head_eyes(fname, has_glasses, x_eye, z_off, radius):
         export_draco_mesh_compression_enable=True,
         export_draco_mesh_compression_level=6,
     )
-    print(f"EYES FIXED | {fname:36s} | nose_z={nose_z:.3f} eye_z={cz:.3f} eye_y={eye_y:.3f} | blk={painted_black} wht={painted_glint}")
+    print(f"OK | {fname:36s} | glasses={str(has_glasses):5s} | blk={blk:4d} wht={wht:3d}")
 
 
-def render_check_grid():
+def render_all_grid(head_files):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.display.shading.light = "STUDIO"
     scene.display.shading.color_type = "MATERIAL"
-    scene.render.resolution_x = 1800
-    scene.render.resolution_y = 700
+    scene.render.resolution_x = 2000
+    scene.render.resolution_y = 1400
     scene.render.filepath = CHECK_IMG
 
-    cols = 6
-    for idx, (fname, _, _, _, _) in enumerate(TARGETS):
+    cols = 8
+    rows = math.ceil(len(head_files) / cols)
+    for idx, fname in enumerate(head_files):
         r = idx // cols
         c = idx % cols
-        x = (c - (cols - 1) / 2.0) * 1.35
-        z = (0.5 - r) * 1.45
+        x = (c - (cols - 1) / 2.0) * 1.32
+        z = ((rows - 1) / 2.0 - r) * 1.40
         bpy.ops.import_scene.gltf(filepath=os.path.join(TESTE_DIR, fname))
         for o in [o for o in bpy.context.selected_objects if o.type == "MESH"]:
             o.location.x += x
@@ -144,17 +158,33 @@ def render_check_grid():
 
     cam_data = bpy.data.cameras.new("Cam")
     cam_data.type = "ORTHO"
-    cam_data.ortho_scale = 8.8
+    cam_data.ortho_scale = 11.4
     cam = bpy.data.objects.new("Cam", cam_data)
     bpy.context.collection.objects.link(cam)
-    cam.location = (0, -8, 0.55)
+    cam.location = (0, -10, 0.55)
     cam.rotation_euler = (math.pi / 2, 0, 0)
     scene.camera = cam
     bpy.ops.render.render(write_still=True)
-    print("Saved check image:", CHECK_IMG)
+    print("Saved full verification grid:", CHECK_IMG)
 
 
 if __name__ == "__main__":
-    for fname, has_glasses, x_eye, z_off, rad in TARGETS:
-        fix_head_eyes(fname, has_glasses, x_eye, z_off, rad)
-    render_check_grid()
+    with open(JSON_PATH, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+
+    head_files = []
+    seen = set()
+    for p in cfg["personaggi"]:
+        t = p.get("testa", "")
+        fname = t.split("?")[0].split("/")[-1]
+        if fname and fname not in seen:
+            seen.add(fname)
+            head_files.append(fname)
+
+    for fname in head_files:
+        if fname in SKIP_HEADS:
+            print(f"SKIP (blue eyes) | {fname}")
+            continue
+        fix_head_eyes(fname)
+
+    render_all_grid(head_files)

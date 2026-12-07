@@ -131,8 +131,35 @@
       "numero": "1",
       "categoria": "squadra",
       "corpo": "portiere",
-      "testa": "./models/teste/michele-tundo.glb",
+      "testa": "./models/teste/michele-tundo.glb?v=3",
       "foto": "./assets/foto/michele-tundo-1.webp"
+    },
+    {
+      "id": "gabriele-tau-12",
+      "nome": "Gabriele Tau",
+      "numero": "12",
+      "categoria": "squadra",
+      "corpo": "portiere",
+      "testa": "./models/teste/gabriele-tau12-portiere.glb?v=3",
+      "foto": "./assets/foto/gabriele-tau-12.webp"
+    },
+    {
+      "id": "samuele-blandini-24",
+      "nome": "Samuele Blandini",
+      "numero": "24",
+      "categoria": "squadra",
+      "corpo": "portiere",
+      "testa": "./models/teste/blandini-samuele-24.glb?v=3",
+      "foto": "./assets/foto/samuele-blandini-24.webp"
+    },
+    {
+      "id": "filippo-chianura-46",
+      "nome": "Filippo Chianura",
+      "numero": "46",
+      "categoria": "squadra",
+      "corpo": "portiere",
+      "testa": "./models/teste/chianura-filippo46.glb?v=3",
+      "foto": "./assets/foto/filippo-chianura-46.webp"
     },
     {
       "id": "alberto-pisanello-2",
@@ -140,7 +167,7 @@
       "numero": "2",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/albertopisanello2.glb",
+      "testa": "./models/teste/albertopisanello2.glb?v=3",
       "foto": "./assets/foto/alberto-pisanello-2.webp"
     },
     {
@@ -149,7 +176,7 @@
       "numero": "3",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/luca-marchesini.glb",
+      "testa": "./models/teste/luca-marchesini.glb?v=3",
       "foto": "./assets/foto/luca-marchesini-3.webp"
     },
     {
@@ -159,7 +186,7 @@
       "categoria": "squadra",
       "corpo": "giocatore",
       "armColor": "#6c4229",
-      "testa": "./models/teste/seba-douma.glb?v=2",
+      "testa": "./models/teste/seba-douma.glb?v=3",
       "foto": "./assets/foto/seba-douma-4.webp"
     },
     {
@@ -168,7 +195,7 @@
       "numero": "6",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/antonio-pisanello.glb",
+      "testa": "./models/teste/antonio-pisanello.glb?v=3",
       "foto": "./assets/foto/antonio-pisanello-6.webp"
     },
     {
@@ -177,7 +204,7 @@
       "numero": "7",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/luca-giaffreda7.glb",
+      "testa": "./models/teste/luca-giaffreda7.glb?v=3",
       "foto": "./assets/foto/luca-giaffreda-7.webp"
     },
     {
@@ -186,7 +213,7 @@
       "numero": "8",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/michele-della-rocca.glb",
+      "testa": "./models/teste/michele-della-rocca.glb?v=3",
       "foto": "./assets/foto/michele-della-rocca-8.webp"
     },
     {
@@ -195,7 +222,7 @@
       "numero": "9",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/francesco-russo9.glb",
+      "testa": "./models/teste/francesco-russo9.glb?v=3",
       "foto": "./assets/foto/francesco-russo-9.webp"
     },
     {
@@ -204,7 +231,7 @@
       "numero": "10",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/gianluigi-palumbo10.glb",
+      "testa": "./models/teste/gianluigi-palumbo10.glb?v=3",
       "foto": "./assets/foto/gianluigi-palumbo-10.webp"
     },
     {
@@ -213,17 +240,8 @@
       "numero": "11",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/stefano-solida.glb",
+      "testa": "./models/teste/stefano-solida.glb?v=3",
       "foto": "./assets/foto/stefano-solida.webp"
-    },
-    {
-      "id": "gabriele-tau-12",
-      "nome": "Gabriele Tau",
-      "numero": "12",
-      "categoria": "squadra",
-      "corpo": "portiere",
-      "testa": "./models/teste/gabriele-tau12-portiere.glb",
-      "foto": "./assets/foto/gabriele-tau-12.webp"
     },
     {
       "id": "gabriele-provenzano-13",
@@ -231,7 +249,7 @@
       "numero": "13",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/gabriele-provenzano.glb",
+      "testa": "./models/teste/gabriele-provenzano.glb?v=3",
       "foto": "./assets/foto/gabriele-provenzano-13.webp"
     },
     {
@@ -249,7 +267,7 @@
       "numero": "15",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/lorenzo-pisanello15.glb",
+      "testa": "./models/teste/lorenzo-pisanello15.glb?v=3",
       "foto": "./assets/foto/lorenzo-pisanello-15.webp"
     },
     {
@@ -258,7 +276,7 @@
       "numero": "16",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/andrea-chirivi16.glb",
+      "testa": "./models/teste/andrea-chirivi16.glb?v=3",
       "foto": "./assets/foto/andrea-chirivi-16.webp"
     },
     {
@@ -267,7 +285,7 @@
       "numero": "17",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/lorenzo-capra17.glb?v=2",
+      "testa": "./models/teste/lorenzo-capra17.glb?v=3",
       "foto": "./assets/foto/lorenzo-capra-17.webp"
     },
     {
@@ -276,7 +294,7 @@
       "numero": "18",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/mario-linciano.glb",
+      "testa": "./models/teste/mario-linciano.glb?v=3",
       "foto": "./assets/foto/mario-linciano-18.webp"
     },
     {
@@ -285,7 +303,7 @@
       "numero": "19",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/francomanco19.glb",
+      "testa": "./models/teste/francomanco19.glb?v=3",
       "foto": "./assets/foto/franco-manco-19.webp"
     },
     {
@@ -294,7 +312,7 @@
       "numero": "20",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/davidepisanello20.glb",
+      "testa": "./models/teste/davidepisanello20.glb?v=3",
       "foto": "./assets/foto/davide-pisanello-20.webp"
     },
     {
@@ -304,7 +322,7 @@
       "categoria": "squadra",
       "corpo": "giocatore",
       "armColor": "#6e3f23",
-      "testa": "./models/teste/faty-mamady21.glb",
+      "testa": "./models/teste/faty-mamady21.glb?v=3",
       "foto": "./assets/foto/faty-mamady-21.webp"
     },
     {
@@ -314,7 +332,7 @@
       "categoria": "squadra",
       "corpo": "giocatore",
       "armColor": "#8a5331",
-      "testa": "./models/teste/badjie-modou-lamin22.glb?v=2",
+      "testa": "./models/teste/badjie-modou-lamin22.glb?v=3",
       "foto": "./assets/foto/badjie-modou-lamin-22.webp"
     },
     {
@@ -323,17 +341,8 @@
       "numero": "23",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/marco-cuna23.glb",
+      "testa": "./models/teste/marco-cuna23.glb?v=3",
       "foto": "./assets/foto/marco-cuna-23.webp"
-    },
-    {
-      "id": "samuele-blandini-24",
-      "nome": "Samuele Blandini",
-      "numero": "24",
-      "categoria": "squadra",
-      "corpo": "portiere",
-      "testa": "./models/teste/blandini-samuele-24.glb?v=2",
-      "foto": "./assets/foto/samuele-blandini-24.webp"
     },
     {
       "id": "antonio-carteni-25",
@@ -341,7 +350,7 @@
       "numero": "25",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/antonio-carteni25.glb?v=2",
+      "testa": "./models/teste/antonio-carteni25.glb?v=3",
       "foto": "./assets/foto/antonio-carteni-25.webp"
     },
     {
@@ -350,7 +359,7 @@
       "numero": "25",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/pasquale-nassisi25.glb?v=2",
+      "testa": "./models/teste/pasquale-nassisi25.glb?v=3",
       "foto": "./assets/foto/pasquale-nassisi-25.webp"
     },
     {
@@ -359,7 +368,7 @@
       "numero": "26",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/samuele-provenzano26.glb",
+      "testa": "./models/teste/samuele-provenzano26.glb?v=3",
       "foto": "./assets/foto/samuele-provenzano-26.webp"
     },
     {
@@ -368,7 +377,7 @@
       "numero": "27",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/amerigo-falco27.glb"
+      "testa": "./models/teste/amerigo-falco27.glb?v=3"
     },
     {
       "id": "riccardo-gnoni-28",
@@ -376,17 +385,8 @@
       "numero": "28",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/riccardo-gnoni28.glb",
+      "testa": "./models/teste/riccardo-gnoni28.glb?v=3",
       "foto": "./assets/foto/riccardo-gnoni-28.webp"
-    },
-    {
-      "id": "filippo-chianura-46",
-      "nome": "Filippo Chianura",
-      "numero": "46",
-      "categoria": "squadra",
-      "corpo": "portiere",
-      "testa": "./models/teste/chianura-filippo46.glb",
-      "foto": "./assets/foto/filippo-chianura-46.webp"
     },
     {
       "id": "elia-tramacere-67",
@@ -394,7 +394,7 @@
       "numero": "67",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/elia-tramacere67.glb",
+      "testa": "./models/teste/elia-tramacere67.glb?v=3",
       "foto": "./assets/foto/elia-tramacere-67.webp"
     },
     {
@@ -403,7 +403,7 @@
       "numero": "77",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/claudio-cataldi77.glb",
+      "testa": "./models/teste/claudio-cataldi77.glb?v=3",
       "foto": "./assets/foto/claudio-cataldi-77.webp"
     },
     {
@@ -412,8 +412,18 @@
       "numero": "99",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/paolo-tedesco.glb",
+      "testa": "./models/teste/paolo-tedesco.glb?v=3",
       "foto": "./assets/foto/paolo-tedesco-99.webp"
+    },
+    {
+      "id": "mister-paolo-galante",
+      "nome": "Paolo Galante",
+      "numero": "MR",
+      "ruolo": "Allenatore",
+      "categoria": "mister",
+      "corpo": "mister",
+      "testa": "./models/teste/staff-paolo-galante.glb?v=3",
+      "foto": "./assets/foto/staff-paolo-galante.webp"
     },
     {
       "id": "staff-andrea-longo",
@@ -422,7 +432,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-andrea-longo.glb",
+      "testa": "./models/teste/staff-andrea-longo.glb?v=3",
       "foto": "./assets/foto/staff-andrea-longo.webp"
     },
     {
@@ -432,7 +442,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-angelo-camisa.glb?v=2",
+      "testa": "./models/teste/staff-angelo-camisa.glb?v=3",
       "foto": "./assets/foto/staff-angelo-camisa.webp"
     },
     {
@@ -442,7 +452,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-biagio-deblasi.glb",
+      "testa": "./models/teste/staff-biagio-deblasi.glb?v=3",
       "foto": "./assets/foto/staff-biagio-de-blasi.webp"
     },
     {
@@ -452,7 +462,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-chimienti.glb",
+      "testa": "./models/teste/staff-chimienti.glb?v=3",
       "foto": "./assets/foto/staff-chimienti.webp"
     },
     {
@@ -462,7 +472,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-cosimo-rizzo.glb",
+      "testa": "./models/teste/staff-cosimo-rizzo.glb?v=3",
       "foto": "./assets/foto/staff-cosimo-rizzo.webp"
     },
     {
@@ -472,7 +482,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-fernando-rizzo.glb?v=2",
+      "testa": "./models/teste/staff-fernando-rizzo.glb?v=3",
       "foto": "./assets/foto/staff-fernando-rizzo.webp"
     },
     {
@@ -482,8 +492,18 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-francesco-solida.glb?v=2",
+      "testa": "./models/teste/staff-francesco-solida.glb?v=3",
       "foto": "./assets/foto/staff-francesco-solida.webp"
+    },
+    {
+      "id": "vicepresidente-gianluca-marrella",
+      "nome": "Gianluca Marrella",
+      "numero": "VP",
+      "ruolo": "Vicepresidente",
+      "categoria": "staff",
+      "corpo": "staff",
+      "testa": "./models/teste/vicepresidente-gianluca-marrella.glb?v=3",
+      "foto": "./assets/foto/vicepresidente-gianluca-marrella.webp"
     },
     {
       "id": "staff-lidia-cataldi",
@@ -492,7 +512,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff-lidia",
-      "testa": "./models/teste/staff-lidia-cataldi.glb",
+      "testa": "./models/teste/staff-lidia-cataldi.glb?v=3",
       "foto": "./assets/foto/staff-lidia-cataldi.webp"
     },
     {
@@ -502,18 +522,8 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staffmarco-stefanelli.glb?v=2",
+      "testa": "./models/teste/staffmarco-stefanelli.glb?v=3",
       "foto": "./assets/foto/staff-marco-stefanelli.webp"
-    },
-    {
-      "id": "staff-paolo-galante",
-      "nome": "Paolo Galante",
-      "numero": "ST",
-      "ruolo": "Staff",
-      "categoria": "staff",
-      "corpo": "staff",
-      "testa": "./models/teste/staff-paolo-galante.glb",
-      "foto": "./assets/foto/staff-paolo-galante.webp"
     },
     {
       "id": "staff-paolo-greco",
@@ -522,7 +532,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-paolo-greco.glb?v=2",
+      "testa": "./models/teste/staff-paolo-greco.glb?v=3",
       "foto": "./assets/foto/staff-paolo-greco.webp"
     },
     {
@@ -532,22 +542,8 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-roberto-malecore.glb",
+      "testa": "./models/teste/staff-roberto-malecore.glb?v=3",
       "foto": "./assets/foto/staff-roberto-malecore.webp"
-    },
-    {
-      "id": "mister",
-      "nome": "Mister",
-      "numero": "MR",
-      "ruolo": "Allenatore",
-      "categoria": "mister",
-      "corpo": "mister",
-      "testa": "./models/teste/mister.glb",
-      "fallbackHead": {
-        "skin": "#e8b48e",
-        "hair": "#94a3b8",
-        "beard": true
-      }
     },
     {
       "id": "presidente-antonello",
@@ -556,18 +552,8 @@
       "ruolo": "Presidente",
       "categoria": "presidente",
       "corpo": "presidente",
-      "testa": "./models/teste/presidente-antonello.glb",
+      "testa": "./models/teste/presidente-antonello.glb?v=3",
       "foto": "./assets/foto/presidente-antonello.webp"
-    },
-    {
-      "id": "vicepresidente-gianluca-marrella",
-      "nome": "Gianluca Marrella",
-      "numero": "VP",
-      "ruolo": "Vicepresidente",
-      "categoria": "staff",
-      "corpo": "staff",
-      "testa": "./models/teste/vicepresidente-gianluca-marrella.glb?v=2",
-      "foto": "./assets/foto/vicepresidente-gianluca-marrella.webp"
     }
   ]
 }
