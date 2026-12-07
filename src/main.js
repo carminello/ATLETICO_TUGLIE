@@ -169,16 +169,11 @@ function setupControls() {
     }
   });
 
-  // Modal Richiesta Bobblehead Personalizzato via WhatsApp + Caricamento Foto
+  // Modal Richiesta Bobblehead Personalizzato via WhatsApp
   const orderModal = document.getElementById('order-modal');
   const orderForm = document.getElementById('order-form');
   const orderNameInput = document.getElementById('order-name');
   const orderStyleInput = document.getElementById('order-style');
-  const orderPhotoInput = document.getElementById('order-photo-input');
-  const orderPhotoPreview = document.getElementById('order-photo-preview');
-  const orderPhotoPlaceholder = document.getElementById('order-photo-placeholder');
-  const btnOrderSharePhoto = document.getElementById('btn-order-share-photo');
-  let selectedOrderPhotoFile = null;
 
   document.getElementById('brand-cta').addEventListener('click', () => {
     orderModal.classList.remove('hidden');
@@ -192,24 +187,6 @@ function setupControls() {
     if (e.target === orderModal) orderModal.classList.add('hidden');
   });
 
-  orderPhotoInput.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    selectedOrderPhotoFile = file;
-    const reader = new FileReader();
-    reader.onload = () => {
-      orderPhotoPreview.src = reader.result;
-      orderPhotoPreview.classList.remove('hidden');
-      orderPhotoPlaceholder.classList.add('hidden');
-    };
-    reader.readAsDataURL(file);
-
-    // Su smartphone abilita anche la condivisione nativa Foto + Testo verso WhatsApp
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      btnOrderSharePhoto.classList.remove('hidden');
-    }
-  });
-
   const buildOrderMessage = () => {
     const nome = orderNameInput.value.trim() || 'Un cliente';
     const stile = orderStyleInput.value.trim();
@@ -219,7 +196,7 @@ function setupControls() {
       `Nome: ${nome}`
     ];
     if (stile) parts.push(`Stile/Divisa: ${stile}`);
-    if (selectedOrderPhotoFile) parts.push('Ti allego qui la mia foto!');
+    parts.push('Ti invio subito qui la mia foto!');
     return parts.join('\n');
   };
 
@@ -230,19 +207,6 @@ function setupControls() {
     const waUrl = `https://wa.me/${waNum}?text=${msg}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
     showToast('Apertura chat WhatsApp con messaggio pronto!');
-  });
-
-  btnOrderSharePhoto.addEventListener('click', async () => {
-    if (!selectedOrderPhotoFile || !navigator.share) return;
-    try {
-      await navigator.share({
-        files: [selectedOrderPhotoFile],
-        title: `Richiesta Bobblehead 3D — ${config.brand?.nome || 'Carminello Lab'}`,
-        text: buildOrderMessage()
-      });
-    } catch {
-      // Utente ha annullato
-    }
   });
 }
 

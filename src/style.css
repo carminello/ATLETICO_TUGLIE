@@ -675,6 +675,27 @@ body,
   display: none;
 }
 
+.order-photo-tip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: rgba(250, 204, 21, 0.08);
+}
+
+.order-photo-tip strong {
+  font-size: 0.8rem;
+  color: var(--team-accent);
+}
+
+.order-photo-tip span {
+  font-size: 0.74rem;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
 .order-actions {
   display: flex;
   flex-direction: column;
