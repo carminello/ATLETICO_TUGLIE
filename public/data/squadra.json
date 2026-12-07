@@ -57,7 +57,7 @@
     },
     "mister": {
       "label": "Mister",
-      "modello": "./models/corpi/mister.glb",
+      "modello": "./models/corpi/mister.glb?v=2",
       "scale": 1.0,
       "headAnchor": [
         0,
@@ -74,7 +74,7 @@
     },
     "staff": {
       "label": "Staff Tecnico",
-      "modello": "./models/corpi/staff.glb",
+      "modello": "./models/corpi/staff.glb?v=2",
       "scale": 1.0,
       "headAnchor": [
         0,
@@ -91,7 +91,7 @@
     },
     "staff-lidia": {
       "label": "Staff Tecnico",
-      "modello": "./models/corpi/staff-lidia.glb",
+      "modello": "./models/corpi/staff-lidia.glb?v=2",
       "scale": 1.0,
       "headAnchor": [
         0,
@@ -108,7 +108,7 @@
     },
     "presidente": {
       "label": "Presidente",
-      "modello": "./models/corpi/presidente.glb",
+      "modello": "./models/corpi/presidente.glb?v=2",
       "scale": 1.0,
       "headAnchor": [
         0,
@@ -159,7 +159,7 @@
       "categoria": "squadra",
       "corpo": "giocatore",
       "armColor": "#6c4229",
-      "testa": "./models/teste/seba-douma.glb",
+      "testa": "./models/teste/seba-douma.glb?v=2",
       "foto": "./assets/foto/seba-douma-4.webp"
     },
     {
@@ -267,7 +267,7 @@
       "numero": "17",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/lorenzo-capra17.glb",
+      "testa": "./models/teste/lorenzo-capra17.glb?v=2",
       "foto": "./assets/foto/lorenzo-capra-17.webp"
     },
     {
@@ -314,7 +314,7 @@
       "categoria": "squadra",
       "corpo": "giocatore",
       "armColor": "#8a5331",
-      "testa": "./models/teste/badjie-modou-lamin22.glb",
+      "testa": "./models/teste/badjie-modou-lamin22.glb?v=2",
       "foto": "./assets/foto/badjie-modou-lamin-22.webp"
     },
     {
@@ -331,8 +331,8 @@
       "nome": "Samuele Blandini",
       "numero": "24",
       "categoria": "squadra",
-      "corpo": "giocatore",
-      "testa": "./models/teste/blandini-samuele-24.glb",
+      "corpo": "portiere",
+      "testa": "./models/teste/blandini-samuele-24.glb?v=2",
       "foto": "./assets/foto/samuele-blandini-24.webp"
     },
     {
@@ -341,7 +341,7 @@
       "numero": "25",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/antonio-carteni25.glb",
+      "testa": "./models/teste/antonio-carteni25.glb?v=2",
       "foto": "./assets/foto/antonio-carteni-25.webp"
     },
     {
@@ -350,7 +350,7 @@
       "numero": "25",
       "categoria": "squadra",
       "corpo": "giocatore",
-      "testa": "./models/teste/pasquale-nassisi25.glb",
+      "testa": "./models/teste/pasquale-nassisi25.glb?v=2",
       "foto": "./assets/foto/pasquale-nassisi-25.webp"
     },
     {
@@ -432,7 +432,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-angelo-camisa.glb",
+      "testa": "./models/teste/staff-angelo-camisa.glb?v=2",
       "foto": "./assets/foto/staff-angelo-camisa.webp"
     },
     {
@@ -472,7 +472,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-fernando-rizzo.glb",
+      "testa": "./models/teste/staff-fernando-rizzo.glb?v=2",
       "foto": "./assets/foto/staff-fernando-rizzo.webp"
     },
     {
@@ -482,7 +482,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-francesco-solida.glb",
+      "testa": "./models/teste/staff-francesco-solida.glb?v=2",
       "foto": "./assets/foto/staff-francesco-solida.webp"
     },
     {
@@ -502,7 +502,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staffmarco-stefanelli.glb",
+      "testa": "./models/teste/staffmarco-stefanelli.glb?v=2",
       "foto": "./assets/foto/staff-marco-stefanelli.webp"
     },
     {
@@ -522,7 +522,7 @@
       "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/staff-paolo-greco.glb",
+      "testa": "./models/teste/staff-paolo-greco.glb?v=2",
       "foto": "./assets/foto/staff-paolo-greco.webp"
     },
     {
@@ -564,9 +564,9 @@
       "nome": "Gianluca Marrella",
       "numero": "VP",
       "ruolo": "Vicepresidente",
-      "categoria": "presidente",
-      "corpo": "presidente",
-      "testa": "./models/teste/vicepresidente-gianluca-marrella.glb",
+      "categoria": "staff",
+      "corpo": "staff",
+      "testa": "./models/teste/vicepresidente-gianluca-marrella.glb?v=2",
       "foto": "./assets/foto/vicepresidente-gianluca-marrella.webp"
     }
   ]
