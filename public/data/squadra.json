@@ -579,7 +579,7 @@
       "categoria": "presidente",
       "corpo": "presidente",
       "testa": "./models/teste/presidente-antonello.glb?v=3",
-      "foto": "./assets/foto/presidente-antonello.webp"
+      "foto": "./assets/foto/presidente-antonello.webp?v=2"
     },
     {
       "id": "vicepresidente-gianluca-marrella",
@@ -589,7 +589,7 @@
       "categoria": "presidente",
       "corpo": "presidente",
       "testa": "./models/teste/vicepresidente-gianluca-marrella.glb?v=3",
-      "foto": "./assets/foto/vicepresidente-gianluca-marrella.webp"
+      "foto": "./assets/foto/vicepresidente-gianluca-marrella.webp?v=2"
     },
     {
       "id": "sponsor-gaetano-falco",
@@ -599,7 +599,7 @@
       "categoria": "sponsor",
       "corpo": "sponsor",
       "testa": "./models/teste/sponsor-gaetano-falco.glb?v=1",
-      "foto": "./assets/foto/sponsor-gaetano-falco.webp"
+      "foto": "./assets/foto/sponsor-gaetano-falco.webp?v=2"
     },
     {
       "id": "sponsor-gianluca-donadei",
@@ -609,7 +609,7 @@
       "categoria": "sponsor",
       "corpo": "sponsor",
       "testa": "./models/teste/sponsor-gianluca-donadei.glb?v=1",
-      "foto": "./assets/foto/sponsor-gianluca-donadei.webp"
+      "foto": "./assets/foto/sponsor-gianluca-donadei.webp?v=2"
     }
   ]
 }

@@ -11,8 +11,10 @@ export class FootballPitch {
     this.nameplateMesh = null;
     this.nameplateTexture = null;
     this.photoBackdropGroup = null;
+    this.rectBorderGroup = null;
     this.photoMesh = null;
     this.photoTexture = null;
+    this._photoLoadToken = 0;
     this.textureLoader = new THREE.TextureLoader();
 
     this._buildPitch();
@@ -270,39 +272,166 @@ export class FootballPitch {
     const rightBar = new THREE.Mesh(new THREE.PlaneGeometry(borderThick, height), borderMat);
     rightBar.position.set(width / 2 + borderThick / 2, 0, 0.005);
 
-    this.photoBackdropGroup.add(topBar, botBar, leftBar, rightBar);
+    this.rectBorderGroup = new THREE.Group();
+    this.rectBorderGroup.add(topBar, botBar, leftBar, rightBar);
+    this.photoBackdropGroup.add(this.rectBorderGroup);
     this.photoBackdropGroup.visible = false;
     this.group.add(this.photoBackdropGroup);
   }
 
+  _traceShieldPath(ctx, w, h) {
+    const padX = w * 0.075;
+    const topY = h * 0.085;
+    const archY = h * 0.042;
+    const midY = h * 0.56;
+    const botY = h * 0.945;
+    const cx = w * 0.5;
+
+    ctx.beginPath();
+    ctx.moveTo(padX, topY);
+    ctx.quadraticCurveTo(cx, archY, w - padX, topY);
+    ctx.lineTo(w - padX, midY);
+    ctx.bezierCurveTo(w - padX, h * 0.77, cx + w * 0.14, h * 0.88, cx, botY);
+    ctx.bezierCurveTo(cx - w * 0.14, h * 0.88, padX, h * 0.77, padX, midY);
+    ctx.closePath();
+  }
+
+  _traceOvalPath(ctx, w, h) {
+    ctx.beginPath();
+    ctx.ellipse(w * 0.5, h * 0.5, w * 0.425, h * 0.445, 0, 0, Math.PI * 2);
+    ctx.closePath();
+  }
+
+  _buildShapedPhotoTexture(img, shape) {
+    const w = 768;
+    const h = 1024;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    const accent = this.teamConfig?.colori?.accento || '#facc15';
+
+    ctx.clearRect(0, 0, w, h);
+
+    // 1. Ritaglia la foto nella forma richiesta (scudetto o ovale) con leggero zoom sul volto
+    ctx.save();
+    if (shape === 'shield') {
+      this._traceShieldPath(ctx, w, h);
+    } else {
+      this._traceOvalPath(ctx, w, h);
+    }
+    ctx.clip();
+
+    const zoom = 1.08;
+    const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+    const drawW = img.naturalWidth * scale;
+    const drawH = img.naturalHeight * scale;
+    const drawX = (w - drawW) * 0.5;
+    const drawY = (h - drawH) * 0.44;
+    ctx.drawImage(img, drawX, drawY, drawW, drawH);
+    ctx.restore();
+
+    // 2. Cornice oro/accento luminosa lungo il profilo esatto
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#fef08a');
+    grad.addColorStop(0.35, accent);
+    grad.addColorStop(0.7, '#ca8a04');
+    grad.addColorStop(1, '#fde047');
+
+    ctx.save();
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = 22;
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 22;
+    ctx.lineJoin = 'round';
+    if (shape === 'shield') {
+      this._traceShieldPath(ctx, w, h);
+    } else {
+      this._traceOvalPath(ctx, w, h);
+    }
+    ctx.stroke();
+
+    // Filetto interno bianco per brillantezza
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.restore();
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    return tex;
+  }
+
   /**
    * Aggiorna la foto reale gigante proiettata dietro alla statuina 3D.
+   * - categoria 'presidente': cornice a scudetto
+   * - categoria 'sponsor': cornice ovale
+   * - altre categorie: cornice rettangolare stile maxischermo
    */
-  updatePhotoBackdrop(photoUrl, visible = true) {
+  updatePhotoBackdrop(photoUrl, visible = true, categoria = 'squadra') {
     if (!this.photoBackdropGroup || !this.photoMesh) return;
+
+    const token = ++this._photoLoadToken;
 
     if (!photoUrl) {
       this.photoBackdropGroup.visible = false;
       return;
     }
 
+    const shape =
+      categoria === 'presidente' ? 'shield' : categoria === 'sponsor' ? 'oval' : 'rect';
+
     this.photoBackdropGroup.visible = visible;
-    this.textureLoader.load(
-      photoUrl,
-      (tex) => {
-        tex.colorSpace = THREE.SRGBColorSpace;
-        if (this.photoTexture) {
-          this.photoTexture.dispose();
+    if (this.rectBorderGroup) {
+      this.rectBorderGroup.visible = shape === 'rect';
+    }
+
+    if (shape === 'rect') {
+      this.textureLoader.load(
+        photoUrl,
+        (tex) => {
+          if (token !== this._photoLoadToken) {
+            tex.dispose();
+            return;
+          }
+          tex.colorSpace = THREE.SRGBColorSpace;
+          if (this.photoTexture) {
+            this.photoTexture.dispose();
+          }
+          this.photoTexture = tex;
+          this.photoMesh.material.map = tex;
+          this.photoMesh.material.needsUpdate = true;
+        },
+        undefined,
+        () => {
+          if (token === this._photoLoadToken) {
+            this.photoBackdropGroup.visible = false;
+          }
         }
-        this.photoTexture = tex;
-        this.photoMesh.material.map = tex;
-        this.photoMesh.material.needsUpdate = true;
-      },
-      undefined,
-      () => {
+      );
+      return;
+    }
+
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (token !== this._photoLoadToken) return;
+      const tex = this._buildShapedPhotoTexture(img, shape);
+      if (this.photoTexture) {
+        this.photoTexture.dispose();
+      }
+      this.photoTexture = tex;
+      this.photoMesh.material.map = tex;
+      this.photoMesh.material.needsUpdate = true;
+    };
+    img.onerror = () => {
+      if (token === this._photoLoadToken) {
         this.photoBackdropGroup.visible = false;
       }
-    );
+    };
+    img.src = photoUrl;
   }
 
   setPhotoBackdropVisible(visible) {

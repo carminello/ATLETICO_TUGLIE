@@ -182,7 +182,7 @@ export class SceneManager {
 
   async selectCharacter(personaggio, showPhoto = true) {
     this.pitch.updateNameplate(personaggio);
-    this.pitch.updatePhotoBackdrop(personaggio.foto || null, showPhoto);
+    this.pitch.updatePhotoBackdrop(personaggio.foto || null, showPhoto, personaggio.categoria || 'squadra');
     await this.rig.loadCharacter(personaggio);
   }
 
