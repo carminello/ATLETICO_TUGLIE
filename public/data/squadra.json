@@ -122,6 +122,23 @@
         "calzettoni": "#0f172a",
         "dettaglio": "#7c3aed"
       }
+    },
+    "sponsor": {
+      "label": "Sponsor",
+      "modello": "./models/corpi/sponsor-falco.glb?v=1",
+      "scale": 1.0,
+      "headAnchor": [
+        0,
+        1.31,
+        0
+      ],
+      "fallbackStyle": {
+        "tipo": "abito",
+        "maglia": "#7c3aed",
+        "pantaloncini": "#1e1b18",
+        "calzettoni": "#1e1b18",
+        "dettaglio": "#ffffff"
+      }
     }
   },
   "personaggi": [
@@ -389,6 +406,15 @@
       "foto": "./assets/foto/riccardo-gnoni-28.webp"
     },
     {
+      "id": "salvatore-ancora-31",
+      "nome": "Salvatore Ancora",
+      "numero": "31",
+      "categoria": "squadra",
+      "corpo": "giocatore",
+      "testa": "./models/teste/salvatore-ancora31.glb?v=1",
+      "foto": "./assets/foto/salvatore-ancora-31.webp"
+    },
+    {
       "id": "elia-tramacere-67",
       "nome": "Elia Tramacere",
       "numero": "67",
@@ -423,7 +449,7 @@
       "categoria": "mister",
       "corpo": "mister",
       "testa": "./models/teste/staff-paolo-galante.glb?v=3",
-      "foto": "./assets/foto/staff-paolo-galante.webp"
+      "foto": "./assets/foto/mister-paolo-galante.webp"
     },
     {
       "id": "staff-andrea-longo",
@@ -496,14 +522,14 @@
       "foto": "./assets/foto/staff-francesco-solida.webp"
     },
     {
-      "id": "vicepresidente-gianluca-marrella",
-      "nome": "Gianluca Marrella",
-      "numero": "VP",
-      "ruolo": "Vicepresidente",
+      "id": "staff-gabriele-chezza",
+      "nome": "Gabriele Chezza",
+      "numero": "ST",
+      "ruolo": "Staff",
       "categoria": "staff",
       "corpo": "staff",
-      "testa": "./models/teste/vicepresidente-gianluca-marrella.glb?v=3",
-      "foto": "./assets/foto/vicepresidente-gianluca-marrella.webp"
+      "testa": "./models/teste/staff-gabriele-chezza.glb?v=1",
+      "foto": "./assets/foto/staff-gabriele-chezza.webp"
     },
     {
       "id": "staff-lidia-cataldi",
@@ -554,6 +580,36 @@
       "corpo": "presidente",
       "testa": "./models/teste/presidente-antonello.glb?v=3",
       "foto": "./assets/foto/presidente-antonello.webp"
+    },
+    {
+      "id": "vicepresidente-gianluca-marrella",
+      "nome": "Gianluca Marrella",
+      "numero": "VP",
+      "ruolo": "Vicepresidente",
+      "categoria": "presidente",
+      "corpo": "presidente",
+      "testa": "./models/teste/vicepresidente-gianluca-marrella.glb?v=3",
+      "foto": "./assets/foto/vicepresidente-gianluca-marrella.webp"
+    },
+    {
+      "id": "sponsor-gaetano-falco",
+      "nome": "Gaetano Falco",
+      "numero": "SP",
+      "ruolo": "Sponsor",
+      "categoria": "sponsor",
+      "corpo": "sponsor",
+      "testa": "./models/teste/sponsor-gaetano-falco.glb?v=1",
+      "foto": "./assets/foto/sponsor-gaetano-falco.webp"
+    },
+    {
+      "id": "sponsor-gianluca-donadei",
+      "nome": "Gianluca Donadei",
+      "numero": "SP",
+      "ruolo": "Sponsor",
+      "categoria": "sponsor",
+      "corpo": "sponsor",
+      "testa": "./models/teste/sponsor-gianluca-donadei.glb?v=1",
+      "foto": "./assets/foto/sponsor-gianluca-donadei.webp"
     }
   ]
 }

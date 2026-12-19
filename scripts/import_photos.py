@@ -25,6 +25,7 @@ ALIASES = {
     "antoniocarteni": "carteni",
     "lidiacataldi": "lidia",
     "marcostefanelli": "marco",
+    "gianlucadonadei": "staffgianlik",
 }
 
 
