@@ -322,12 +322,11 @@ export class FootballPitch {
     }
     ctx.clip();
 
-    const zoom = 1.08;
-    const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+    const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
     const drawW = img.naturalWidth * scale;
     const drawH = img.naturalHeight * scale;
     const drawX = (w - drawW) * 0.5;
-    const drawY = (h - drawH) * 0.44;
+    const drawY = (h - drawH) * 0.5;
     ctx.drawImage(img, drawX, drawY, drawW, drawH);
     ctx.restore();
 
@@ -381,7 +380,7 @@ export class FootballPitch {
     }
 
     const shape =
-      categoria === 'presidente' ? 'shield' : categoria === 'sponsor' ? 'oval' : 'rect';
+      categoria === 'presidente' || categoria === 'sponsor' ? 'shield' : 'rect';
 
     this.photoBackdropGroup.visible = visible;
     if (this.rectBorderGroup) {
