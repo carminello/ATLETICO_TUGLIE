@@ -462,6 +462,16 @@
       "foto": "./assets/foto/staff-andrea-longo.webp"
     },
     {
+      "id": "staff-andrea-stamerra",
+      "nome": "Andrea Stamerra",
+      "numero": "ST",
+      "ruolo": "Staff",
+      "categoria": "staff",
+      "corpo": "staff",
+      "testa": "./models/teste/staff-andrea-stamerra.glb?v=1",
+      "foto": "./assets/foto/staff-andrea-stamerra.webp?v=1"
+    },
+    {
       "id": "staff-angelo-camisa",
       "nome": "Angelo Camisa",
       "numero": "ST",
