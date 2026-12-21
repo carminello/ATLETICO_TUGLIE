@@ -482,6 +482,16 @@
       "foto": "./assets/foto/staff-angelo-camisa.webp"
     },
     {
+      "id": "staff-chimienti",
+      "nome": "Angelo Chimienti",
+      "numero": "ST",
+      "ruolo": "Staff",
+      "categoria": "staff",
+      "corpo": "staff",
+      "testa": "./models/teste/staff-chimienti.glb?v=4",
+      "foto": "./assets/foto/staff-chimienti.webp"
+    },
+    {
       "id": "staff-biagio-de-blasi",
       "nome": "Biagio De Blasi",
       "numero": "ST",
@@ -490,16 +500,6 @@
       "corpo": "staff",
       "testa": "./models/teste/staff-biagio-deblasi.glb?v=4",
       "foto": "./assets/foto/staff-biagio-de-blasi.webp"
-    },
-    {
-      "id": "staff-chimienti",
-      "nome": "Chimienti",
-      "numero": "ST",
-      "ruolo": "Staff",
-      "categoria": "staff",
-      "corpo": "staff",
-      "testa": "./models/teste/staff-chimienti.glb?v=4",
-      "foto": "./assets/foto/staff-chimienti.webp"
     },
     {
       "id": "staff-cosimo-rizzo",
